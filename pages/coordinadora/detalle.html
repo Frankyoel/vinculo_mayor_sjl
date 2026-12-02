@@ -36,10 +36,26 @@
           <span class="topbar-subtitle">Seguimiento de entrega</span>
           <span class="topbar-role">Rol: Coordinadora</span>
         </div>
-        <div class="topbar-right">
-          <span id="session-user-badge" class="user-badge">C</span>
-          <strong id="session-user-name">Elena Mendoza</strong>
-          <button class="logout-btn border-0" type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">Cerrar Sesión</button>
+        <div class="topbar-right dropdown">
+          <button class="profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Menú de perfil y accesibilidad">
+            <span id="session-user-badge" class="user-badge">C</span>
+            <strong id="session-user-name">Elena Mendoza</strong>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end profile-menu">
+            <div class="a11y-row">
+              <span>Letra (<strong class="a11y-size-label">100%</strong>)</span>
+              <div class="a11y-btns">
+                <button class="button secondary btn-sm" type="button" data-a11y="dec" aria-label="Disminuir tamaño de letra">A-</button>
+                <button class="button secondary btn-sm" type="button" data-a11y="inc" aria-label="Aumentar tamaño de letra">A+</button>
+              </div>
+            </div>
+            <div class="a11y-row">
+              <span>Contraste</span>
+              <button class="button secondary btn-sm" type="button" data-a11y="contrast" aria-pressed="false">Alto contraste</button>
+            </div>
+            <hr class="dropdown-divider">
+            <button class="logout-btn w-100 border-0" type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">Cerrar Sesión</button>
+          </div>
         </div>
       </header>
 

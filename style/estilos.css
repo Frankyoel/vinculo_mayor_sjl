@@ -714,6 +714,11 @@ fieldset .invalid-feedback {
   background: #fff;
   border-bottom: 1px solid #e3e9ef;
   padding: 16px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 .login-header .brand small,
 .login-footer {
@@ -899,4 +904,16 @@ fieldset .invalid-feedback {
     align-items: stretch;
   }
 }
+
+/* Perfil desplegable y ajustes de accesibilidad */
+.profile-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border: 1px solid #d7e0e6; border-radius: 8px; background: #fff; color: #20324a; font-size: 13px; font-weight: bold; cursor: pointer; }
+.profile-menu { min-width: 245px; padding: 12px; border: 1px solid #d7e0e6; border-radius: 10px; }
+.a11y-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 13px; color: #253246; }
+.a11y-btns { display: flex; gap: 6px; }
+.a11y-btns .btn-sm { padding: 6px 10px; }
+html.high-contrast body, html.high-contrast .panel, html.high-contrast .summary-card, html.high-contrast .request-card, html.high-contrast .topbar, html.high-contrast .login-header, html.high-contrast .login-footer, html.high-contrast .modal-content, html.high-contrast .dropdown-menu { background: #fff !important; color: #000 !important; border-color: #000 !important; }
+html.high-contrast .sidebar { background: #000 !important; }
+html.high-contrast .primary, html.high-contrast .logout-btn { background: #000 !important; color: #fff !important; border-color: #000 !important; }
+html.high-contrast p, html.high-contrast small, html.high-contrast span, html.high-contrast label, html.high-contrast dt, html.high-contrast dd { color: #000 !important; }
+html.high-contrast .sidebar *, html.high-contrast .primary, html.high-contrast .logout-btn { color: #fff !important; }
 

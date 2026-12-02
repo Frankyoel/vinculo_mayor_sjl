@@ -32,6 +32,28 @@
   if (me) { if ($("session-user-badge")) $("session-user-badge").textContent = me.nombre[0]; if ($("session-user-name")) $("session-user-name").textContent = me.nombre; }
   bind("confirmar-logout-btn", "click", VM.clearSession);
 
+  // Ajustes de accesibilidad (tamaño de letra y alto contraste persistentes)
+  const A11Y_KEY = "vm_a11y_v1";
+  let a11y = { size: 100, contrast: false };
+  try { a11y = { ...a11y, ...JSON.parse(localStorage.getItem(A11Y_KEY) || "{}") }; } catch (e) { /* ignorar */ }
+  function applyA11y() {
+    document.documentElement.style.fontSize = `${a11y.size}%`;
+    document.documentElement.classList.toggle("high-contrast", Boolean(a11y.contrast));
+    document.querySelectorAll('[data-a11y="contrast"]').forEach((b) => b.setAttribute("aria-pressed", String(Boolean(a11y.contrast))));
+    document.querySelectorAll(".a11y-size-label").forEach((el) => (el.textContent = `${a11y.size}%`));
+    try { localStorage.setItem(A11Y_KEY, JSON.stringify(a11y)); } catch (e) { /* ignorar */ }
+  }
+  document.addEventListener("click", (e) => {
+    const action = e.target.closest("[data-a11y]")?.dataset.a11y;
+    if (!action) return;
+    if (action === "inc") a11y.size = Math.min(150, a11y.size + 10);
+    else if (action === "dec") a11y.size = Math.max(85, a11y.size - 10);
+    else if (action === "reset") a11y.size = 100;
+    else if (action === "contrast") a11y.contrast = !a11y.contrast;
+    applyA11y();
+  });
+  applyA11y();
+
   // Formulario con modal de confirmación: valida, muestra resumen y guarda al confirmar
   function confirmForm({ form, modalId, bodyId, confirmId, alertId, validate, summary, save, onSaved }) {
     let pending = null;
