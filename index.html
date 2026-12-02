@@ -1,206 +1,347 @@
 <!doctype html>
 <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar sesión | Vínculo Mayor SJL — Centro Casa de Otoño</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style/estilos.css" />
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Iniciar sesión | Vínculo Mayor SJL</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="style/estilos.css" />
-</head>
-
-<body class="login-page">
-  <header class="login-header">
-    <div class="login-brand-group">
-      <a class="brand" href="index.html">
-        <span class="brand-mark">VM</span>
-        <span>Vínculo Mayor SJL <small>SAN JUAN DE LURIGANCHO</small></span>
-      </a>
-    </div>
-  </header>
-
-  <main class="login-main">
-    <section class="login-hero">
-      <p class="eyebrow">COORDINACIÓN Y VOLUNTARIADO</p>
-      <h1>Vínculo Mayor SJL</h1>
-      <p>Sumando voluntades para el bienestar de nuestra comunidad.</p>
-    </section>
-
-    <section class="panel login-card" aria-label="Acceso y registro">
-      <div class="login-tabs nav" role="tablist">
-        <button class="login-tab active" id="login-tab-btn" data-bs-toggle="tab" data-bs-target="#tab-login"
-          type="button" role="tab" aria-controls="tab-login" aria-selected="true">
-          Iniciar Sesión
-        </button>
-        <button class="login-tab" id="registro-tab-btn" data-bs-toggle="tab" data-bs-target="#tab-registro"
-          type="button" role="tab" aria-controls="tab-registro" aria-selected="false">
-          Registrarse
-        </button>
-      </div>
-
-      <div class="tab-content">
-        <div class="tab-pane fade show active" id="tab-login" role="tabpanel" aria-labelledby="login-tab-btn">
-          <form id="login-form" class="login-form" novalidate>
-            <div id="login-alert" class="alert alert-warning py-2 px-3 small" role="alert" hidden></div>
-
-            <div class="mb-3">
-              <label class="form-label" for="login-correo">Correo electrónico</label>
-              <input class="form-control" id="login-correo" type="email" placeholder="usuario@vinculomayor.org"
-                required />
-              <div class="invalid-feedback">Ingresa un correo electrónico válido.</div>
-            </div>
-
-            <div class="mb-3">
-              <label class="form-label" for="login-clave">Contraseña</label>
-              <input class="form-control" id="login-clave" type="password" placeholder="••••••••" minlength="6"
-                required />
-              <div class="invalid-feedback">Ingresa tu contraseña (mínimo 6 caracteres).</div>
-            </div>
-
-            <div class="mb-3">
-              <label class="form-label" for="login-rol">Ingresar como</label>
-              <select class="form-select" id="login-rol" name="rol">
-                <option value="admin">Administrador</option>
-                <option value="coordinadora">Coordinadora del asilo</option>
-                <option value="voluntario">Voluntario</option>
-              </select>
-            </div>
-
-            <button class="button primary login-submit" type="submit">
-              Iniciar Sesión
-            </button>
-            <p class="login-helper">
-              Selecciona el rol para ingresar a su vista correspondiente.
-            </p>
-          </form>
-        </div>
-
-        <div class="tab-pane fade" id="tab-registro" role="tabpanel" aria-labelledby="registro-tab-btn">
-          <form id="register-form" class="login-form" novalidate>
-            <div id="register-alert" class="alert alert-success py-2 px-3 small" role="status" hidden></div>
-
-            <div class="row g-3 mb-3">
-              <div class="col-sm-6">
-                <label class="form-label" for="nombre">Nombre</label>
-                <input class="form-control" id="nombre" type="text" placeholder="Daniel" required />
-                <div class="invalid-feedback">Ingresa un nombre válido (solo letras, mínimo 2 caracteres).</div>
-              </div>
-              <div class="col-sm-6">
-                <label class="form-label" for="apellido">Apellido</label>
-                <input class="form-control" id="apellido" type="text" placeholder="Okafor" required />
-                <div class="invalid-feedback">Ingresa un apellido válido (solo letras, mínimo 2 caracteres).</div>
-              </div>
-            </div>
-
-            <div class="mb-3">
-              <label class="form-label" for="correo">Correo electrónico</label>
-              <input class="form-control" id="correo" type="email" placeholder="daniel@vinculomayor.org" required />
-              <div class="invalid-feedback">Ingresa un correo electrónico válido (ej. nombre@dominio.com).</div>
-            </div>
-
-            <div class="row g-3 mb-3">
-              <div class="col-sm-6">
-                <label class="form-label" for="telefono">Teléfono</label>
-                <input class="form-control" id="telefono" type="tel" placeholder="999014229" required />
-                <div class="invalid-feedback">Ingresa un celular válido (9 dígitos, ej. 999014229).</div>
-              </div>
-              <div class="col-sm-6">
-                <label class="form-label" for="rol-registro">Rol solicitado</label>
-                <select class="form-select" id="rol-registro" required>
-                  <option value="">Selecciona un rol</option>
-                  <option value="voluntario">Voluntario</option>
-                  <option value="coordinadora">Coordinadora</option>
-                </select>
-                <div class="invalid-feedback">Selecciona el rol que deseas solicitar.</div>
-              </div>
-            </div>
-
-            <div class="row g-3 mb-3">
-              <div class="col-sm-6">
-                <label class="form-label" for="ubicacion">Ubicación cercana</label>
-                <input class="form-control" id="ubicacion" type="text" placeholder="Ej. SJL - Sector 3" required />
-                <div class="invalid-feedback">Indica tu ubicación o zona cercana (mínimo 4 caracteres).</div>
-              </div>
-              <div class="col-sm-6">
-                <label class="form-label" for="registro-clave">Contraseña</label>
-                <input class="form-control" id="registro-clave" type="password" placeholder="Mínimo 6 caracteres"
-                  minlength="6" required />
-                <div class="invalid-feedback">Crea una contraseña de al menos 6 caracteres.</div>
-              </div>
-            </div>
-
-            <button class="button primary login-submit" type="submit">
-              Registrar
-            </button>
-            <p class="login-helper">
-              La cuenta quedará pendiente hasta su habilitación por un Administrador.
-            </p>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="login-footer">
-    <div class="login-footer-grid">
-      <div>
+  <body class="login-page">
+    <a class="skip-link" href="#contenido-principal"
+      >Saltar al contenido principal</a
+    >
+    <header class="login-header">
+      <div class="login-brand-group">
         <a class="brand" href="index.html">
           <span class="brand-mark">VM</span>
-          <span>Vínculo Mayor SJL</span>
+          <span>Vínculo Mayor SJL <small>CENTRO CASA DE OTOÑO</small></span>
         </a>
       </div>
-      <div>
-        <strong>Plataforma</strong>
-        <a href="index.html">Catálogo</a>
-        <a href="index.html">Seguimiento</a>
-        <a href="index.html">Verificación</a>
-      </div>
-      <div>
-        <strong>Comunidad</strong>
-        <a href="index.html">Coordinación</a>
-        <a href="index.html">Voluntariado</a>
-        <a href="index.html">Incidentes</a>
-      </div>
-      <div>
-        <strong>Legal</strong>
-        <a href="index.html">Privacidad</a>
-        <a href="index.html">Términos</a>
-        <a href="index.html">Seguridad</a>
-      </div>
-    </div>
-    <div class="login-copyright">
-      © 2026 Vínculo Mayor SJL
-    </div>
-  </footer>
+    </header>
 
-  <!-- Ventana emergente de confirmación de registro -->
-  <div class="modal fade" id="registroModal" tabindex="-1" aria-labelledby="registroModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title" id="registroModalLabel">
-            Confirmar registro
-          </h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-        </div>
-        <div class="modal-body" id="registro-modal-body">
-          ¿Deseas enviar tu solicitud de registro? Un administrador revisará
-          tus datos antes de habilitar el acceso.
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="button secondary" data-bs-dismiss="modal">
-            Cancelar
+    <main id="contenido-principal" class="login-main">
+      <section class="login-hero">
+        <p class="eyebrow">COORDINACIÓN Y VOLUNTARIADO</p>
+        <h1>Vínculo Mayor SJL</h1>
+        <p>
+          Plataforma accesible de coordinación de apoyo para residentes del
+          Centro Casa de Otoño.
+        </p>
+      </section>
+
+      <section class="panel login-card" aria-label="Acceso y registro">
+        <div class="login-tabs nav" role="tablist">
+          <button
+            class="login-tab active"
+            id="login-tab-btn"
+            data-bs-toggle="tab"
+            data-bs-target="#tab-login"
+            type="button"
+            role="tab"
+            aria-controls="tab-login"
+            aria-selected="true"
+          >
+            Iniciar Sesión
           </button>
-          <button id="confirmar-registro-btn" type="button" class="button primary" data-bs-dismiss="modal">
-            Confirmar envío
+          <button
+            class="login-tab"
+            id="registro-tab-btn"
+            data-bs-toggle="tab"
+            data-bs-target="#tab-registro"
+            type="button"
+            role="tab"
+            aria-controls="tab-registro"
+            aria-selected="false"
+          >
+            Registrarse
           </button>
         </div>
+
+        <div class="tab-content">
+          <div
+            class="tab-pane fade show active"
+            id="tab-login"
+            role="tabpanel"
+            aria-labelledby="login-tab-btn"
+          >
+            <form id="login-form" class="login-form" novalidate>
+              <div
+                id="login-alert"
+                class="alert alert-warning py-2 px-3 small"
+                role="alert"
+                hidden
+              ></div>
+
+              <div class="mb-3">
+                <label class="form-label" for="login-correo"
+                  >Correo electrónico</label
+                >
+                <input
+                  class="form-control"
+                  id="login-correo"
+                  type="email"
+                  placeholder="usuario@vinculomayor.org"
+                  required
+                />
+                <div class="invalid-feedback">
+                  Ingresa un correo electrónico válido.
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="login-clave">Contraseña</label>
+                <input
+                  class="form-control"
+                  id="login-clave"
+                  type="password"
+                  placeholder="••••••••"
+                  minlength="6"
+                  required
+                />
+                <div class="invalid-feedback">
+                  Ingresa tu contraseña (mínimo 6 caracteres).
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="login-rol">Ingresar como</label>
+                <select class="form-select" id="login-rol" name="rol">
+                  <option value="admin">Administrador</option>
+                  <option value="coordinadora">Coordinadora del asilo</option>
+                  <option value="voluntario">Voluntario</option>
+                </select>
+              </div>
+
+              <button class="button primary login-submit" type="submit">
+                Iniciar Sesión
+              </button>
+              <p class="login-helper">
+                Selecciona el rol para ingresar a su vista correspondiente.
+              </p>
+            </form>
+          </div>
+
+          <div
+            class="tab-pane fade"
+            id="tab-registro"
+            role="tabpanel"
+            aria-labelledby="registro-tab-btn"
+          >
+            <form id="register-form" class="login-form" novalidate>
+              <div
+                id="register-alert"
+                class="alert alert-success py-2 px-3 small"
+                role="status"
+                hidden
+              ></div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="nombre">Nombre</label>
+                  <input
+                    class="form-control"
+                    id="nombre"
+                    type="text"
+                    placeholder="Daniel"
+                    required
+                  />
+                  <div class="invalid-feedback">
+                    Ingresa un nombre válido (solo letras, mínimo 2 caracteres).
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="apellido">Apellido</label>
+                  <input
+                    class="form-control"
+                    id="apellido"
+                    type="text"
+                    placeholder="Okafor"
+                    required
+                  />
+                  <div class="invalid-feedback">
+                    Ingresa un apellido válido (solo letras, mínimo 2
+                    caracteres).
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="correo"
+                  >Correo electrónico</label
+                >
+                <input
+                  class="form-control"
+                  id="correo"
+                  type="email"
+                  placeholder="daniel@vinculomayor.org"
+                  required
+                />
+                <div class="invalid-feedback">
+                  Ingresa un correo electrónico válido (ej. nombre@dominio.com).
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="telefono">Teléfono</label>
+                  <input
+                    class="form-control"
+                    id="telefono"
+                    type="tel"
+                    placeholder="999014229"
+                    required
+                  />
+                  <div class="invalid-feedback">
+                    Ingresa un celular válido (9 dígitos, ej. 999014229).
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="rol-registro"
+                    >Rol solicitado</label
+                  >
+                  <select class="form-select" id="rol-registro" required>
+                    <option value="">Selecciona un rol</option>
+                    <option value="voluntario">Voluntario</option>
+                    <option value="coordinadora">Coordinadora</option>
+                  </select>
+                  <div class="invalid-feedback">
+                    Selecciona el rol que deseas solicitar.
+                  </div>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="ubicacion"
+                    >Ubicación cercana</label
+                  >
+                  <input
+                    class="form-control"
+                    id="ubicacion"
+                    type="text"
+                    placeholder="Ej. SJL - Sector 3"
+                    required
+                  />
+                  <div class="invalid-feedback">
+                    Indica tu ubicación o zona cercana (mínimo 4 caracteres).
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="registro-clave"
+                    >Contraseña</label
+                  >
+                  <input
+                    class="form-control"
+                    id="registro-clave"
+                    type="password"
+                    placeholder="Mínimo 6 caracteres"
+                    minlength="6"
+                    required
+                  />
+                  <div class="invalid-feedback">
+                    Crea una contraseña de al menos 6 caracteres.
+                  </div>
+                </div>
+              </div>
+
+              <button class="button primary login-submit" type="submit">
+                Registrar
+              </button>
+              <p class="login-helper">
+                La cuenta quedará pendiente hasta su habilitación por un
+                Administrador.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="login-footer">
+      <div class="login-footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand-mark">VM</span>
+            <span>Vínculo Mayor SJL</span>
+          </a>
+        </div>
+        <div>
+          <strong>Plataforma</strong>
+          <a href="index.html">Catálogo</a>
+          <a href="index.html">Seguimiento</a>
+          <a href="index.html">Verificación</a>
+        </div>
+        <div>
+          <strong>Comunidad</strong>
+          <a href="index.html">Coordinación</a>
+          <a href="index.html">Voluntariado</a>
+          <a href="index.html">Incidentes</a>
+        </div>
+        <div>
+          <strong>Legal</strong>
+          <a href="index.html">Privacidad</a>
+          <a href="index.html">Términos</a>
+          <a href="index.html">Seguridad</a>
+        </div>
+      </div>
+      <div class="login-copyright">
+        © 2026 Vínculo Mayor SJL · Centro Casa de Otoño
+      </div>
+    </footer>
+
+    <!-- Ventana emergente de confirmación de registro -->
+    <div
+      class="modal fade"
+      id="registroModal"
+      tabindex="-1"
+      aria-labelledby="registroModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title" id="registroModalLabel">
+              Confirmar registro
+            </h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <div class="modal-body" id="registro-modal-body">
+            ¿Deseas enviar tu solicitud de registro? Un administrador revisará
+            tus datos antes de habilitar el acceso.
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="button secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button
+              id="confirmar-registro-btn"
+              type="button"
+              class="button primary"
+              data-bs-dismiss="modal"
+            >
+              Confirmar envío
+            </button>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/app.js"></script>
-</body>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/datos.js"></script>
+    <script src="js/app.js"></script>
+  </body>
 </html>

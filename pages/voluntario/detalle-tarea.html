@@ -8,10 +8,11 @@
   <link rel="stylesheet" href="../../style/estilos.css">
 </head>
 <body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
   <div class="app">
     <aside id="sidebarDrawer" class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" aria-label="Menú lateral">
       <div class="sidebar-head">
-        <a class="brand" href="catalogo.html"><span class="brand-mark">VM</span><span>Vínculo Mayor <small>SAN JUAN DE LURIGANCHO</small></span></a>
+        <a class="brand" href="catalogo.html"><span class="brand-mark">VM</span><span>Vínculo Mayor <small>CENTRO CASA DE OTOÑO</small></span></a>
         <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarDrawer" aria-label="Cerrar menú"></button>
       </div>
       <div class="offcanvas-body">
@@ -21,77 +22,54 @@
           <a href="detalle-tarea.html" class="active" aria-current="page">Detalle de tarea asignada</a>
           <a href="evidencia.html">Subir evidencia de entrega</a>
         </nav>
-        <div class="sidebar-note"><strong>Apoyo que conecta</strong><p>Encuentra un encargo cercano y acompaña a nuestros adultos mayores.</p></div>
+        <div class="sidebar-note"><strong>Apoyo que conecta</strong><p>Revisa las instrucciones autorizadas y mantén informada a la coordinación.</p></div>
       </div>
     </aside>
 
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="drawer-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarDrawer" aria-controls="sidebarDrawer">☰ Menú</button>
+          <button class="drawer-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarDrawer" aria-controls="sidebarDrawer"><span aria-hidden="true">☰</span> Menú</button>
           <span class="topbar-subtitle">Portal de voluntariado</span>
           <span class="topbar-role">Rol: Voluntario</span>
         </div>
         <div class="topbar-right">
-          <span class="user-badge">V</span>
-          <strong>Juan P.</strong>
+          <span id="session-user-badge" class="user-badge">V</span>
+          <strong id="session-user-name">Voluntario</strong>
           <button class="logout-btn border-0" type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">Cerrar Sesión</button>
         </div>
       </header>
 
-      <main class="content">
+      <main id="contenido-principal" class="content">
         <div class="page-title">
           <div>
             <p class="eyebrow">VOLUNTARIADO / TAREA ASIGNADA</p>
-            <h1>Detalle de Tarea Asignada - SOL-001</h1>
-            <p>Recuerda realizar la entrega con cuidado.</p>
+            <h1 id="tarea-titulo">Detalle de Tarea Asignada</h1>
+            <p>Verifica los datos de contacto, instrucciones autorizadas y avanza el estado del encargo.</p>
           </div>
-          <span class="status in-progress">En curso</span>
+          <span id="tarea-estado-badge" class="status in-progress">En curso</span>
         </div>
 
-        <section class="panel">
-          <div class="info-grid">
-            <div class="info-block">
-              <h3>Datos del Beneficiario y Ubicación</h3>
-              <p><strong>Residente:</strong> Pedro R.</p>
-              <p><strong>Ubicación:</strong> Asilo San Vicente — SJL Sector 3</p>
-              <p><strong>Referencia:</strong> A 2 cuadras de la estación Los Postes</p>
-            </div>
-
-            <div class="info-block">
-              <h3>Detalle de Encargo</h3>
-              <p><strong>Tipo de Ayuda:</strong> Medicamentos</p>
-              <p><strong>Descripción:</strong> Recojo de receta médica del seguro y compra de pastillas autorizadas.</p>
-              <p><strong>Horario:</strong> 01/11/2026 · 4:00 PM - 6:00 PM</p>
-            </div>
-
-            <div class="info-block">
-              <h3>Datos de Contacto del Coordinador</h3>
-              <p><strong>Nombre de coordinador:</strong> Elena M.</p>
-              <p><strong>Teléfono:</strong> 999999999</p>
-            </div>
-
-            <div>
-              <h3 class="mb-2" style="color: #20324a;">Ubicación</h3>
-              <div class="map-box">
-                <div>
-                  <strong>Mapa de referencia — SJL Sector 3</strong>
-                  <p class="mt-2 mb-0">Punto de entrega en el asilo coordinado.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="form-actions justify-content-between flex-wrap">
-            <a class="button primary" href="evidencia.html">Iniciar Tarea / Subir Evidencia</a>
-            <div class="page-actions">
-              <a class="button secondary" href="catalogo.html">Volver a Mis Tareas</a>
-              <button class="button danger" type="button" data-bs-toggle="modal" data-bs-target="#problemaModal">Reportar un Problema | Cancelar solicitud</button>
-            </div>
-          </div>
-        </section>
+        <div id="tarea-alert" class="alert" role="status" hidden></div>
+        <div id="voluntario-tarea-root"></div>
       </main>
-      <footer>Vínculo Mayor SJL · Maqueta académica con datos de ejemplo</footer>
+      <footer>Vínculo Mayor SJL · Centro Casa de Otoño · San Juan de Lurigancho</footer>
+    </div>
+  </div>
+
+  <div class="modal fade" id="iniciarTareaModal" tabindex="-1" aria-labelledby="iniciarTareaModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="iniciarTareaModalLabel">Iniciar entrega</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">¿Confirmas que estás iniciando este encargo para cambiar su estado a <strong>En curso</strong>?</div>
+        <div class="modal-footer">
+          <button type="button" class="button secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button id="confirmar-inicio-btn" type="button" class="button primary" data-bs-dismiss="modal">Sí, marcar en curso</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -99,21 +77,22 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-title" id="problemaModalLabel">Reportar problema o cancelar tarea</h2>
+          <h2 class="modal-title" id="problemaModalLabel">Reportar incidencia</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
-        <div class="modal-body">
-          <form>
-            <div class="mb-3">
-              <label class="form-label" for="motivo-cancelacion">Motivo del reporte</label>
-              <textarea class="form-control" id="motivo-cancelacion" rows="3" placeholder="Explica brevemente el inconveniente presentado"></textarea>
+        <form id="problema-form" novalidate>
+          <div class="modal-body">
+            <div class="mb-2">
+              <label class="form-label" for="motivo-cancelacion">Describe la incidencia o conducta irregular</label>
+              <textarea class="form-control" id="motivo-cancelacion" rows="3" placeholder="Explica brevemente lo ocurrido (mínimo 8 caracteres)" required></textarea>
+              <div class="invalid-feedback">Ingresa una descripción de al menos 8 caracteres.</div>
             </div>
-          </form>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="button secondary" data-bs-dismiss="modal">Cerrar</button>
-          <a class="button danger" href="catalogo.html">Confirmar reporte</a>
-        </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="button secondary" data-bs-dismiss="modal">Cerrar</button>
+            <button type="submit" class="button danger">Enviar reporte</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -128,12 +107,14 @@
         <div class="modal-body">¿Estás seguro de que deseas salir y volver a la pantalla de inicio de sesión?</div>
         <div class="modal-footer">
           <button type="button" class="button secondary" data-bs-dismiss="modal">Cancelar</button>
-          <a class="button primary" href="../../index.html">Sí, cerrar sesión</a>
+          <a id="confirmar-logout-btn" class="button primary" href="../../index.html">Sí, cerrar sesión</a>
         </div>
       </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/datos.js"></script>
+  <script src="../../js/app.js"></script>
 </body>
 </html>

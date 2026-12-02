@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reportes de Incidente | Vínculo Mayor SJL</title>
+  <title>Incidencias y Trazabilidad | Vínculo Mayor SJL</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../style/estilos.css">
 </head>
 <body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
   <div class="app">
     <aside id="sidebarDrawer" class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" aria-label="Menú lateral">
       <div class="sidebar-head">
-        <a class="brand" href="inicio.html"><span class="brand-mark">VM</span><span>Vínculo Mayor <small>SAN JUAN DE LURIGANCHO</small></span></a>
+        <a class="brand" href="inicio.html"><span class="brand-mark">VM</span><span>Vínculo Mayor <small>CENTRO CASA DE OTOÑO</small></span></a>
         <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarDrawer" aria-label="Cerrar menú"></button>
       </div>
       <div class="offcanvas-body">
@@ -19,71 +20,111 @@
         <nav aria-label="Navegación principal">
           <a href="inicio.html">Inicio</a>
           <a href="verificacion.html">Verificación de cuentas</a>
-          <a href="registrar-adulto.html">Registrar adulto mayor</a>
-          <a href="crear-solicitud.html">Crear solicitud</a>
-          <a href="catalogo.html">Catálogo de solicitudes</a>
+          <a href="registrar-adulto.html">Registrar residente</a>
+          <a href="crear-solicitud.html">Crear encargo</a>
+          <a href="catalogo.html">Historial global</a>
           <a href="detalle.html">Detalle y seguimiento</a>
-          <a href="incidentes.html" class="active" aria-current="page">Reportes de incidentes</a>
+          <a href="incidentes.html" class="active" aria-current="page">Incidencias y trazabilidad</a>
         </nav>
-        <div class="sidebar-note"><strong>Control general</strong><p>Supervisa cuentas, solicitudes e incidencias del sistema.</p></div>
+        <div class="sidebar-note"><strong>Control general</strong><p>Supervisa cuentas, solicitudes, incidencias y trazabilidad del Centro Casa de Otoño.</p></div>
       </div>
     </aside>
 
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="drawer-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarDrawer" aria-controls="sidebarDrawer">☰ Menú</button>
-          <span class="topbar-subtitle">Atención de incidencias</span>
+          <button class="drawer-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarDrawer" aria-controls="sidebarDrawer"><span aria-hidden="true">☰</span> Menú</button>
+          <span class="topbar-subtitle">Centro Casa de Otoño · Incidencias</span>
           <span class="topbar-role">Rol: Administrador</span>
         </div>
         <div class="topbar-right">
-          <span class="user-badge">A</span>
-          <strong>Admin SJL</strong>
+          <span id="session-user-badge" class="user-badge">A</span>
+          <strong id="session-user-name">Admin SJL</strong>
           <button class="logout-btn border-0" type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">Cerrar Sesión</button>
         </div>
       </header>
 
-      <main class="content">
+      <main id="contenido-principal" class="content">
         <div class="page-title">
           <div>
-            <p class="eyebrow">ADMINISTRACIÓN / INCIDENTES</p>
-            <h1>Reportes de Incidente</h1>
-            <p>Revisa los detalles del reporte y registra una respuesta de atención.</p>
+            <p class="eyebrow">ADMINISTRACIÓN / INCIDENCIAS Y TRAZABILIDAD</p>
+            <h1>Inspección de incidencias</h1>
+            <p>Inspecciona reportes, registra la resolución adoptada y consulta la trazabilidad de acciones.</p>
           </div>
           <div class="page-actions">
-            <a class="button secondary" href="catalogo.html">Volver a Reportes</a>
-            <button class="button primary" type="button" data-bs-toggle="modal" data-bs-target="#atendidoModal">Marcar como Atendido</button>
+            <a class="button secondary" href="verificacion.html">Verificación / Suspensiones</a>
           </div>
         </div>
 
-        <section class="panel">
-          <dl class="details">
-            <div><dt>Reportado Por</dt><dd>Coordinadora Elena M.</dd></div>
-            <div><dt>Solicitud Asociada</dt><dd><strong>SOL-001</strong> — Compra de Medicamentos</dd></div>
-            <div><dt>Voluntario Adjunto</dt><dd>Juan P. (VOL-001)</dd></div>
-            <div><dt>Fecha</dt><dd>10/10/2026</dd></div>
-            <div><dt>Estado</dt><dd><span class="status review">En revisión</span></dd></div>
-            <div><dt>Descripción del Reporte</dt><dd>El voluntario no llegó a la hora acordada para la entrega de medicamentos.</dd></div>
-          </dl>
+        <div id="admin-incidente-alert" class="alert" role="status" hidden></div>
 
-          <h2>Evidencia Adjunta</h2>
-          <div class="evidence-box mt-3" style="max-width: 360px;">
-            <span>Captura o comprobante adjunto del reporte</span>
+        <section class="panel mb-4">
+          <div class="section-title"><div><h2>Reportes registrados</h2><p>Selecciona un reporte para inspeccionar su detalle y registrar resolución.</p></div></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="visually-hidden">Lista de incidencias reportadas por coordinadoras, residentes asistidos y voluntarios</caption>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Solicitud</th>
+                  <th scope="col">Reportado por</th>
+                  <th scope="col">Voluntario</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="admin-incidentes-tbody"></tbody>
+            </table>
           </div>
+        </section>
 
-          <form class="mt-4">
+        <section class="panel mb-4">
+          <div class="section-title"><div><h2>Detalle de inspección</h2><p>Información del incidente seleccionado.</p></div></div>
+          <div id="admin-incidente-detalle"></div>
+
+          <form id="admin-resolucion-form" class="mt-4" novalidate>
+            <div class="row g-3 mb-3">
+              <div class="col-md-4">
+                <label class="form-label" for="inc-estado-resolucion">Estado tras inspección</label>
+                <select class="form-select" id="inc-estado-resolucion">
+                  <option value="Atendido">Atendido</option>
+                  <option value="En revisión">En revisión</option>
+                </select>
+              </div>
+            </div>
             <div class="mb-3">
-              <label class="form-label" for="respuesta">Respuesta de atención</label>
-              <textarea class="form-control" id="respuesta" rows="4" placeholder="Escribe las acciones tomadas o la respuesta para la coordinadora y el voluntario"></textarea>
+              <label class="form-label" for="respuesta">Resolución adoptada (obligatorio)</label>
+              <textarea class="form-control" id="respuesta" rows="4" placeholder="Registra la resolución adoptada y las medidas tomadas (mínimo 10 caracteres)" required></textarea>
+              <div class="invalid-feedback">Ingresa la resolución adoptada (mínimo 10 caracteres).</div>
             </div>
             <div class="form-actions">
               <a class="button secondary" href="inicio.html">Cancelar</a>
-              <button class="button primary" type="button" data-bs-toggle="modal" data-bs-target="#guardarRespuestaModal">Guardar</button>
+              <button class="button primary" type="submit">Guardar resolución</button>
             </div>
           </form>
         </section>
+
+        <section class="panel">
+          <div class="section-title"><div><h2>Trazabilidad de acciones</h2><p>Registro de auditoría de quién ejecutó cada acción en la plataforma.</p></div></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="visually-hidden">Historial de trazabilidad de acciones ejecutadas por usuarios</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Fecha y hora</th>
+                  <th scope="col">Responsable</th>
+                  <th scope="col">Acción</th>
+                  <th scope="col">Referencia</th>
+                  <th scope="col">Detalle</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
+          </div>
+        </section>
       </main>
-      <footer>Vínculo Mayor SJL · Maqueta académica con datos de ejemplo</footer>
+      <footer>Vínculo Mayor SJL · Centro Casa de Otoño · San Juan de Lurigancho</footer>
     </div>
   </div>
 
@@ -91,29 +132,13 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-title" id="atendidoModalLabel">Marcar incidente como atendido</h2>
+          <h2 class="modal-title" id="atendidoModalLabel">Confirmar resolución de incidente</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
-        <div class="modal-body">¿Confirmas que este incidente ha sido resuelto y deseas cambiar su estado a Atendido?</div>
+        <div class="modal-body">¿Confirmas guardar la resolución adoptada y registrar tu usuario en la trazabilidad?</div>
         <div class="modal-footer">
           <button type="button" class="button secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button type="button" class="button primary" data-bs-dismiss="modal">Sí, marcar atendido</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal fade" id="guardarRespuestaModal" tabindex="-1" aria-labelledby="guardarRespuestaModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title" id="guardarRespuestaModalLabel">Guardar respuesta de atención</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-        </div>
-        <div class="modal-body">¿Deseas guardar y enviar esta respuesta de atención al reporte de incidente?</div>
-        <div class="modal-footer">
-          <button type="button" class="button secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button type="button" class="button primary" data-bs-dismiss="modal">Sí, guardar</button>
+          <button id="confirmar-atendido-btn" type="button" class="button primary" data-bs-dismiss="modal">Sí, guardar resolución</button>
         </div>
       </div>
     </div>
@@ -129,12 +154,14 @@
         <div class="modal-body">¿Estás seguro de que deseas salir y volver a la pantalla de inicio de sesión?</div>
         <div class="modal-footer">
           <button type="button" class="button secondary" data-bs-dismiss="modal">Cancelar</button>
-          <a class="button primary" href="../../index.html">Sí, cerrar sesión</a>
+          <a id="confirmar-logout-btn" class="button primary" href="../../index.html">Sí, cerrar sesión</a>
         </div>
       </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/datos.js"></script>
+  <script src="../../js/app.js"></script>
 </body>
 </html>

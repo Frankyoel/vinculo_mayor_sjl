@@ -8,81 +8,108 @@
   <link rel="stylesheet" href="../../style/estilos.css">
 </head>
 <body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
   <div class="app">
     <aside id="sidebarDrawer" class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" aria-label="Menú lateral">
       <div class="sidebar-head">
-        <a class="brand" href="inicio.html"><span class="brand-mark">VM</span><span>Vínculo Mayor <small>SAN JUAN DE LURIGANCHO</small></span></a>
+        <a class="brand" href="inicio.html"><span class="brand-mark">VM</span><span>Vínculo Mayor <small>CENTRO CASA DE OTOÑO</small></span></a>
         <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarDrawer" aria-label="Cerrar menú"></button>
       </div>
       <div class="offcanvas-body">
-        <p class="nav-label">COORDINACIÓN DEL ASILO</p>
+        <p class="nav-label">COORDINACIÓN</p>
         <nav aria-label="Navegación principal">
           <a href="inicio.html">Inicio y entregas</a>
-          <a href="registrar-adulto.html">Registrar adulto mayor</a>
-          <a href="crear-solicitud.html">Crear solicitud</a>
-          <a href="catalogo.html">Catálogo de solicitudes</a>
+          <a href="registrar-adulto.html">Registrar residente</a>
+          <a href="crear-solicitud.html">Crear encargo</a>
+          <a href="catalogo.html">Historial de solicitudes</a>
           <a href="detalle.html">Detalle y evidencia</a>
           <a href="incidentes.html" class="active" aria-current="page">Reporte de incidentes</a>
         </nav>
-        <div class="sidebar-note"><strong>Apoyo que conecta</strong><p>Un espacio para acompañar a nuestros adultos mayores.</p></div>
+        <div class="sidebar-note"><strong>Apoyo que conecta</strong><p>Coordinación de entregas y cuidado para los residentes del Centro Casa de Otoño.</p></div>
       </div>
     </aside>
 
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="drawer-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarDrawer" aria-controls="sidebarDrawer">☰ Menú</button>
-          <span class="topbar-subtitle">Gestión de incidentes</span>
-          <span class="topbar-role">Rol: Coordinadora del Asilo</span>
+          <button class="drawer-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarDrawer" aria-controls="sidebarDrawer"><span aria-hidden="true">☰</span> Menú</button>
+          <span class="topbar-subtitle">Centro Casa de Otoño · Incidentes</span>
+          <span class="topbar-role">Rol: Coordinadora</span>
         </div>
         <div class="topbar-right">
-          <span class="user-badge">C</span>
-          <strong>Elena M.</strong>
+          <span id="session-user-badge" class="user-badge">C</span>
+          <strong id="session-user-name">Elena Mendoza</strong>
           <button class="logout-btn border-0" type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">Cerrar Sesión</button>
         </div>
       </header>
 
-      <main class="content">
+      <main id="contenido-principal" class="content">
         <div class="page-title">
           <div>
             <p class="eyebrow">COORDINACIÓN / INCIDENTES</p>
-            <h1>Reportes de Incidente</h1>
-            <p>Registra novedades o revisa el estado de un incidente asociado a una solicitud.</p>
+            <h1>Reportes de incidencia</h1>
+            <p>Registra incidencias o conductas irregulares, incluyendo reportes asistidos de residentes.</p>
           </div>
           <div class="page-actions">
             <a class="button secondary" href="detalle.html">Volver al detalle</a>
-            <a class="button primary" href="catalogo.html">Ver solicitudes</a>
+            <a class="button primary" href="catalogo.html">Ver historial</a>
           </div>
         </div>
 
-        <section class="panel">
-          <dl class="details">
-            <div><dt>Reportado Por</dt><dd>Coordinadora Elena M.</dd></div>
-            <div><dt>Solicitud Asociada</dt><dd><strong>SOL-001</strong> — Compra de Medicamentos</dd></div>
-            <div><dt>Voluntario Adjunto</dt><dd>Juan P. (VOL-001)</dd></div>
-            <div><dt>Fecha</dt><dd>10/10/2026</dd></div>
-            <div><dt>Estado</dt><dd><span class="status review">En revisión</span></dd></div>
-            <div><dt>Descripción del Reporte</dt><dd>El voluntario no llegó a la hora acordada para la entrega de medicamentos.</dd></div>
-          </dl>
-
-          <h2>Evidencia Adjunta</h2>
-          <div class="evidence-box mt-3" style="max-width: 360px;">
-            <span>Imagen o constancia adjunta del incidente</span>
-          </div>
-
-          <form class="mt-4">
-            <div class="mb-3">
-              <label class="form-label" for="nuevo-reporte">Actualizar detalle o nuevo comentario</label>
-              <textarea class="form-control" id="nuevo-reporte" rows="4" placeholder="Describe cualquier observación adicional sobre la entrega"></textarea>
+        <section class="panel form-panel mb-4">
+          <div class="section-title"><div><h2>Registrar nueva incidencia</h2><p>Si el residente desea reportar una situación, marca la opción de atención asistida.</p></div></div>
+          <div id="incidente-alert" class="alert" role="status" hidden></div>
+          <form id="coord-incidente-form" novalidate>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label" for="inc-solicitud">Solicitud asociada</label>
+                <select class="form-select" id="inc-solicitud" required></select>
+                <div class="invalid-feedback">Selecciona la solicitud relacionada.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="inc-categoria">Tipo de incidencia</label>
+                <select class="form-select" id="inc-categoria">
+                  <option value="Retraso en entrega">Retraso en entrega</option>
+                  <option value="Conducta irregular">Conducta irregular</option>
+                  <option value="Entrega incompleta">Entrega incompleta</option>
+                  <option value="Otro inconveniente">Otro inconveniente</option>
+                </select>
+              </div>
             </div>
+
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="inc-asistida">
+              <label class="form-check-label" for="inc-asistida">Reporte por atención asistida de residente</label>
+            </div>
+
+            <div id="inc-residente-group" class="mb-3" hidden>
+              <label class="form-label" for="inc-residente">Residente que reporta (atención asistida)</label>
+              <select class="form-select" id="inc-residente"></select>
+              <div class="invalid-feedback">Selecciona al residente que realiza el reporte asistido.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="nuevo-reporte">Descripción de la incidencia</label>
+              <textarea class="form-control" id="nuevo-reporte" rows="4" placeholder="Describe lo ocurrido con claridad (mínimo 10 caracteres)" required></textarea>
+              <div class="invalid-feedback">Ingresa una descripción de al menos 10 caracteres.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="inc-evidencia">Imagen o constancia adjunta (opcional)</label>
+              <input class="form-control" id="inc-evidencia" type="file" accept="image/jpeg,image/png">
+            </div>
+
             <div class="form-actions">
               <a class="button secondary" href="inicio.html">Cancelar</a>
-              <button class="button primary" type="button" data-bs-toggle="modal" data-bs-target="#guardarReporteModal">Guardar reporte</button>
+              <button class="button primary" type="submit">Guardar reporte</button>
             </div>
           </form>
         </section>
+
+        <h2 class="mb-3">Incidencias registradas</h2>
+        <div id="coord-incidentes-list"></div>
       </main>
-      <footer>Vínculo Mayor SJL · Maqueta académica con datos de ejemplo</footer>
+      <footer>Vínculo Mayor SJL · Centro Casa de Otoño · San Juan de Lurigancho</footer>
     </div>
   </div>
 
@@ -93,10 +120,10 @@
           <h2 class="modal-title" id="guardarReporteModalLabel">Confirmar envío de reporte</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
-        <div class="modal-body">¿Deseas guardar y enviar este reporte de incidente a administración?</div>
+        <div class="modal-body">¿Deseas registrar esta incidencia para que el Administrador pueda inspeccionarla?</div>
         <div class="modal-footer">
           <button type="button" class="button secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button type="button" class="button primary" data-bs-dismiss="modal">Sí, enviar reporte</button>
+          <button id="confirmar-reporte-btn" type="button" class="button primary" data-bs-dismiss="modal">Sí, enviar reporte</button>
         </div>
       </div>
     </div>
@@ -112,12 +139,14 @@
         <div class="modal-body">¿Estás seguro de que deseas salir y volver a la pantalla de inicio de sesión?</div>
         <div class="modal-footer">
           <button type="button" class="button secondary" data-bs-dismiss="modal">Cancelar</button>
-          <a class="button primary" href="../../index.html">Sí, cerrar sesión</a>
+          <a id="confirmar-logout-btn" class="button primary" href="../../index.html">Sí, cerrar sesión</a>
         </div>
       </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/datos.js"></script>
+  <script src="../../js/app.js"></script>
 </body>
 </html>

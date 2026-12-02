@@ -8,10 +8,11 @@
   <link rel="stylesheet" href="../../style/estilos.css">
 </head>
 <body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
   <div class="app">
     <aside id="sidebarDrawer" class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" aria-label="Menú lateral">
       <div class="sidebar-head">
-        <a class="brand" href="catalogo.html"><span class="brand-mark">VM</span><span>Vínculo Mayor <small>SAN JUAN DE LURIGANCHO</small></span></a>
+        <a class="brand" href="catalogo.html"><span class="brand-mark">VM</span><span>Vínculo Mayor <small>CENTRO CASA DE OTOÑO</small></span></a>
         <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarDrawer" aria-label="Cerrar menú"></button>
       </div>
       <div class="offcanvas-body">
@@ -21,113 +22,98 @@
           <a href="detalle-tarea.html">Detalle de tarea asignada</a>
           <a href="evidencia.html">Subir evidencia de entrega</a>
         </nav>
-        <div class="sidebar-note"><strong>Apoyo que conecta</strong><p>Encuentra un encargo cercano y acompaña a nuestros adultos mayores.</p></div>
+        <div class="sidebar-note"><strong>Apoyo que conecta</strong><p>Encuentra un encargo cercano y acompaña a los residentes del Centro Casa de Otoño.</p></div>
       </div>
     </aside>
 
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="drawer-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarDrawer" aria-controls="sidebarDrawer">☰ Menú</button>
+          <button class="drawer-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarDrawer" aria-controls="sidebarDrawer"><span aria-hidden="true">☰</span> Menú</button>
           <span class="topbar-subtitle">Portal de voluntariado</span>
           <span class="topbar-role">Rol: Voluntario</span>
         </div>
         <div class="topbar-right">
-          <span class="user-badge">V</span>
-          <strong>Juan P.</strong>
+          <span id="session-user-badge" class="user-badge">V</span>
+          <strong id="session-user-name">Voluntario</strong>
           <button class="logout-btn border-0" type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">Cerrar Sesión</button>
         </div>
       </header>
 
-      <main class="content">
+      <main id="contenido-principal" class="content">
         <div class="page-title">
           <div>
             <p class="eyebrow">VOLUNTARIADO</p>
             <h1>Catálogo de Solicitudes Disponibles</h1>
-            <p>Encuentra un encargo disponible en San Juan de Lurigancho para brindar apoyo.</p>
+            <p>Visualiza únicamente encargos pendientes y elige en cuál deseas colaborar.</p>
           </div>
-          <a class="button secondary" href="detalle-tarea.html">Mi tarea asignada (SOL-001)</a>
+          <a class="button secondary" href="detalle-tarea.html">Mi tarea asignada</a>
         </div>
 
+        <div id="vol-catalog-alert" class="alert" role="alert" hidden></div>
+
         <section class="panel filters">
-          <h2>Filtrar solicitudes</h2>
+          <h2>Filtrar solicitudes disponibles</h2>
           <form class="row g-3 align-items-end">
             <div class="col-md-3">
-              <label class="form-label" for="tipo">Tipo de Ayuda</label>
+              <label class="form-label" for="tipo">Tipo de apoyo</label>
               <select class="form-select" id="tipo">
-                <option>Todos los tipos</option>
-                <option>Medicamentos</option>
-                <option>Alimentos</option>
-                <option>Trámites</option>
-                <option>Acompañamiento</option>
+                <option value="todos">Todos los tipos</option>
+                <option value="medicamentos">Medicamentos</option>
+                <option value="alimentos">Alimentos</option>
+                <option value="tramites">Trámites</option>
+                <option value="acompanamiento">Acompañamiento</option>
               </select>
             </div>
             <div class="col-md-3">
-              <label class="form-label" for="dia">Día</label>
-              <input class="form-control" id="dia" type="date" value="2026-11-01">
+              <label class="form-label" for="dia">Fecha</label>
+              <input class="form-control" id="dia" type="date">
             </div>
-            <div class="col-md-4">
-              <label class="form-label" for="zona">Zona - Calle</label>
+            <div class="col-md-2">
+              <label class="form-label" for="ventana">Horario</label>
+              <select class="form-select" id="ventana">
+                <option value="todas">Todos</option>
+                <option value="Mañana">Mañana</option>
+                <option value="Tarde">Tarde</option>
+                <option value="Noche">Noche</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label" for="zona">Referencia zonal</label>
               <select class="form-select" id="zona">
-                <option>Todas las zonas</option>
-                <option>SJL - Sector 3</option>
-                <option>SJL - Las Flores</option>
-                <option>SJL - Canto Grande</option>
+                <option value="todas">Todas</option>
+                <option value="SJL - Sector 3">SJL - Sector 3</option>
+                <option value="SJL - Las Flores">SJL - Las Flores</option>
+                <option value="SJL - Canto Grande">SJL - Canto Grande</option>
               </select>
             </div>
             <div class="col-md-2 d-grid">
-              <button class="button primary" type="button">Filtrar</button>
+              <button id="limpiar-filtros-btn" class="button secondary" type="button">Limpiar</button>
             </div>
           </form>
         </section>
 
         <div class="list-heading">
           <div>
-            <h2>Encargos disponibles</h2>
-            <p>Selecciona un encargo para revisar su ubicación y detalles.</p>
+            <h2>Encargos disponibles (Pendiente)</h2>
+            <p>Por privacidad, los datos personales del residente solo se muestran al voluntario asignado.</p>
           </div>
-          <span class="count">3 solicitudes</span>
+          <span id="disponibles-count" class="count">0 solicitudes</span>
         </div>
 
-        <div class="request-grid">
-          <article class="request-card">
-            <div class="card-top"><span class="request-id">SOL-004</span><span class="status pending">Pendiente</span></div>
-            <span class="request-icon">✚</span>
-            <h3>MEDICAMENTO</h3>
-            <p>Recojo y entrega de medicamentos autorizados para residente.</p>
-            <div class="request-meta">Zona: SJL - Sector 3<br>Horario: 01/11/2026 a 4:00 PM - 6:00 PM</div>
-            <div class="card-actions">
-              <a class="button secondary" href="detalle-tarea.html">Ver detalles</a>
-              <button class="button primary" type="button" data-bs-toggle="modal" data-bs-target="#aceptarModal">Aceptar</button>
-            </div>
-          </article>
+        <div id="voluntario-disponibles-grid" class="request-grid"></div>
 
-          <article class="request-card">
-            <div class="card-top"><span class="request-id">SOL-005</span><span class="status pending">Pendiente</span></div>
-            <span class="request-icon">◒</span>
-            <h3>ALIMENTO</h3>
-            <p>Apoyo con compra y traslado de productos básicos al asilo.</p>
-            <div class="request-meta">Zona: SJL - Las Flores<br>Horario: 02/11/2026 a 10:00 AM - 12:00 PM</div>
-            <div class="card-actions">
-              <a class="button secondary" href="detalle-tarea.html">Ver detalles</a>
-              <button class="button primary" type="button" data-bs-toggle="modal" data-bs-target="#aceptarModal">Aceptar</button>
-            </div>
-          </article>
-
-          <article class="request-card">
-            <div class="card-top"><span class="request-id">SOL-006</span><span class="status pending">Pendiente</span></div>
-            <span class="request-icon">▤</span>
-            <h3>TRÁMITES</h3>
-            <p>Apoyo con gestión de documentos y citas médicas en SJL.</p>
-            <div class="request-meta">Zona: SJL - Canto Grande<br>Horario: 03/11/2026 a 2:00 PM - 6:00 PM</div>
-            <div class="card-actions">
-              <a class="button secondary" href="detalle-tarea.html">Ver detalles</a>
-              <button class="button primary" type="button" data-bs-toggle="modal" data-bs-target="#aceptarModal">Aceptar</button>
-            </div>
-          </article>
+        <div class="list-heading">
+          <div>
+            <h2>Mis encargos asumidos</h2>
+            <p>Historial de solicitudes aceptadas o completadas por tu cuenta.</p>
+          </div>
+          <span id="asumidos-count" class="count">0 encargos</span>
         </div>
+
+        <div id="voluntario-asumidos-grid" class="request-grid"></div>
       </main>
-      <footer>Vínculo Mayor SJL · Maqueta académica con datos de ejemplo</footer>
+      <footer>Vínculo Mayor SJL · Centro Casa de Otoño · San Juan de Lurigancho</footer>
     </div>
   </div>
 
@@ -135,13 +121,13 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-title" id="aceptarModalLabel">Aceptar solicitud de apoyo</h2>
+          <h2 class="modal-title" id="aceptarModalLabel">Confirmar aceptación de encargo</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
-        <div class="modal-body">¿Confirmas que deseas asumir este encargo? Se te asignará la tarea para que puedas revisar la dirección y subir evidencia.</div>
+        <div id="aceptar-modal-body" class="modal-body">¿Confirmas que deseas asumir este encargo?</div>
         <div class="modal-footer">
           <button type="button" class="button secondary" data-bs-dismiss="modal">Cancelar</button>
-          <a class="button primary" href="detalle-tarea.html">Confirmar y ver tarea</a>
+          <button id="confirmar-aceptar-btn" type="button" class="button primary" data-bs-dismiss="modal">Sí, aceptar encargo</button>
         </div>
       </div>
     </div>
@@ -157,12 +143,14 @@
         <div class="modal-body">¿Estás seguro de que deseas salir y volver a la pantalla de inicio de sesión?</div>
         <div class="modal-footer">
           <button type="button" class="button secondary" data-bs-dismiss="modal">Cancelar</button>
-          <a class="button primary" href="../../index.html">Sí, cerrar sesión</a>
+          <a id="confirmar-logout-btn" class="button primary" href="../../index.html">Sí, cerrar sesión</a>
         </div>
       </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/datos.js"></script>
+  <script src="../../js/app.js"></script>
 </body>
 </html>

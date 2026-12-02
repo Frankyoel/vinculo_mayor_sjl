@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,169 +7,82 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../style/estilos.css">
 </head>
-
 <body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
   <div class="app">
     <aside id="sidebarDrawer" class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" aria-label="Menú lateral">
       <div class="sidebar-head">
-        <a class="brand" href="inicio.html"><span class="brand-mark">VM</span><span>Vínculo Mayor <small>SAN JUAN DE
-              LURIGANCHO</small></span></a>
-        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas"
-          data-bs-target="#sidebarDrawer" aria-label="Cerrar menú"></button>
+        <a class="brand" href="inicio.html"><span class="brand-mark">VM</span><span>Vínculo Mayor <small>CENTRO CASA DE OTOÑO</small></span></a>
+        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarDrawer" aria-label="Cerrar menú"></button>
       </div>
       <div class="offcanvas-body">
-        <p class="nav-label">COORDINACIÓN DEL ASILO</p>
+        <p class="nav-label">COORDINACIÓN</p>
         <nav aria-label="Navegación principal">
           <a href="inicio.html">Inicio y entregas</a>
-          <a href="registrar-adulto.html">Registrar adulto mayor</a>
-          <a href="crear-solicitud.html">Crear solicitud</a>
-          <a href="catalogo.html">Catálogo de solicitudes</a>
+          <a href="registrar-adulto.html">Registrar residente</a>
+          <a href="crear-solicitud.html">Crear encargo</a>
+          <a href="catalogo.html">Historial de solicitudes</a>
           <a href="detalle.html" class="active" aria-current="page">Detalle y evidencia</a>
           <a href="incidentes.html">Reporte de incidentes</a>
         </nav>
-        <div class="sidebar-note"><strong>Apoyo que conecta</strong>
-          <p>Un espacio para acompañar a nuestros adultos mayores.</p>
-        </div>
+        <div class="sidebar-note"><strong>Apoyo que conecta</strong><p>Coordinación de entregas y cuidado para los residentes del Centro Casa de Otoño.</p></div>
       </div>
     </aside>
 
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="drawer-toggle d-lg-none" type="button" data-bs-toggle="offcanvas"
-            data-bs-target="#sidebarDrawer" aria-controls="sidebarDrawer">☰ Menú</button>
-          <span class="topbar-subtitle">Detalle de Tarea</span>
-          <span class="topbar-role">Rol: Coordinadora del Asilo</span>
+          <button class="drawer-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarDrawer" aria-controls="sidebarDrawer"><span aria-hidden="true">☰</span> Menú</button>
+          <span class="topbar-subtitle">Seguimiento de entrega</span>
+          <span class="topbar-role">Rol: Coordinadora</span>
         </div>
         <div class="topbar-right">
-          <span class="user-badge">C</span>
-          <strong>Elena M.</strong>
-          <button class="logout-btn border-0" type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">Cerrar
-            Sesión</button>
+          <span id="session-user-badge" class="user-badge">C</span>
+          <strong id="session-user-name">Elena Mendoza</strong>
+          <button class="logout-btn border-0" type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">Cerrar Sesión</button>
         </div>
       </header>
 
-      <main class="content">
+      <main id="contenido-principal" class="content">
         <div class="page-title">
           <div>
             <p class="eyebrow">COORDINACIÓN / SEGUIMIENTO</p>
-            <h1>SOL-001 <span class="title-separator">|</span> Compra de Medicamentos</h1>
-            <p>Seguimiento del encargo, evidencia asignada y evidencia subida por el voluntario.</p>
+            <h1 id="detalle-titulo">Detalle del encargo</h1>
+            <p>Seguimiento de estado, evidencia de entrega y trazabilidad de la solicitud.</p>
           </div>
           <div class="page-actions">
-            <a class="button secondary" href="catalogo.html">Volver a la lista</a>
-            <a class="button primary" href="incidentes.html">Reporte de incidencia</a>
+            <a class="button secondary" href="catalogo.html">Volver al historial</a>
+            <a class="button primary" href="incidentes.html">Reportar incidencia</a>
           </div>
         </div>
 
-        <section class="panel">
-          <div class="section-title">
-            <div>
-              <h2>Detalle de la compra de medicamentos</h2>
-              <p>Información del residente y voluntario asignado.</p>
-            </div>
-            <span class="status in-progress">En curso</span>
-          </div>
-          <dl class="details">
-            <div>
-              <dt>Adulto mayor</dt>
-              <dd>PEDRO R.</dd>
-            </div>
-            <div>
-              <dt>Asignado a</dt>
-              <dd>Juan P. (Voluntario verificado)</dd>
-            </div>
-            <div>
-              <dt>Fecha</dt>
-              <dd>10/10/2026</dd>
-            </div>
-            <div>
-              <dt>Descripción</dt>
-              <dd>RECOJO DE RECETA MÉDICA DEL SEGURO Y COMPRAR LAS PASTILLAS DE RECETA.</dd>
-            </div>
-          </dl>
-
-          <h2>Línea de tiempo</h2>
-          <ol class="h-timeline">
-            <li class="done">
-              <span class="h-step-state">Completado</span>
-              <span class="h-step-dot">✓</span>
-              <span class="h-step-label">Pendiente</span>
-            </li>
-            <li class="done">
-              <span class="h-step-state">Completado</span>
-              <span class="h-step-dot">2</span>
-              <span class="h-step-label">Aceptado</span>
-            </li>
-            <li class="current">
-              <span class="h-step-state">En curso</span>
-              <span class="h-step-dot">3</span>
-              <span class="h-step-label">En curso</span>
-            </li>
-            <li>
-              <span class="h-step-state">En curso</span>
-              <span class="h-step-dot">4</span>
-              <span class="h-step-label">Completado</span>
-            </li>
-          </ol>
-        </section>
-
-        <div class="detail-layout mt-4">
-          <section class="panel">
-            <div class="section-title">
-              <div>
-                <h2>Evidencia asignada</h2>
-                <p>Receta médica e indicaciones adjuntas al encargo.</p>
-              </div>
-              <span class="status completed">Adjunta</span>
-            </div>
-            <div class="evidence-box">
-              <div>
-                <strong>Receta médica autorizada — Pedro R.</strong>
-                <p>Documento de referencia asignado por coordinación al crear SOL-001.</p>
-              </div>
-            </div>
-          </section>
-
-          <section class="panel">
-            <div class="section-title">
-              <div>
-                <h2>Evidencia de entrega subida</h2>
-                <p>Fotografía cargada por el voluntario asignado.</p>
-              </div>
-              <span class="status in-progress">En revisión</span>
-            </div>
-            <div class="evidence-box">
-              <div>
-                <strong>Foto de entrega — SOL-001</strong>
-                <p>Comprobante de compra y recepción en el asilo (JPG / PNG).</p>
-              </div>
-            </div>
-            <div class="form-actions">
-              <a class="button secondary" href="incidentes.html">Reportar incidencia</a>
-              <button class="button primary" type="button" data-bs-toggle="modal"
-                data-bs-target="#recepcionModal">Confirmar recepción</button>
-            </div>
-          </section>
-        </div>
+        <div id="detalle-alert" class="alert" role="status" hidden></div>
+        <div id="detalle-encargo-root"></div>
       </main>
-      <footer>Vínculo Mayor SJL · Maqueta académica con datos de ejemplo</footer>
+      <footer>Vínculo Mayor SJL · Centro Casa de Otoño · San Juan de Lurigancho</footer>
     </div>
   </div>
 
-  <div class="modal fade" id="recepcionModal" tabindex="-1" aria-labelledby="recepcionModalLabel" aria-hidden="true">
+  <div class="modal fade" id="cancelarEncargoModal" tabindex="-1" aria-labelledby="cancelarEncargoModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-title" id="recepcionModalLabel">Confirmar recepción de entrega</h2>
+          <h2 class="modal-title" id="cancelarEncargoModalLabel">Cancelar encargo</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
-        <div class="modal-body">¿Confirmas que los medicamentos de SOL-001 fueron entregados correctamente en el asilo?
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="button secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button type="button" class="button primary" data-bs-dismiss="modal">Sí, confirmar entrega</button>
-        </div>
+        <form id="detalle-cancelar-form" novalidate>
+          <div class="modal-body">
+            <div class="mb-2">
+              <label class="form-label" for="detalle-motivo-cancelacion">Motivo breve de cancelación (obligatorio)</label>
+              <textarea class="form-control" id="detalle-motivo-cancelacion" rows="3" placeholder="Explica por qué se cancela el encargo" required></textarea>
+              <div class="invalid-feedback">Ingresa un motivo breve de al menos 8 caracteres.</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="button secondary" data-bs-dismiss="modal">Volver</button>
+            <button type="submit" class="button danger">Confirmar cancelación</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -185,13 +97,14 @@
         <div class="modal-body">¿Estás seguro de que deseas salir y volver a la pantalla de inicio de sesión?</div>
         <div class="modal-footer">
           <button type="button" class="button secondary" data-bs-dismiss="modal">Cancelar</button>
-          <a class="button primary" href="../../index.html">Sí, cerrar sesión</a>
+          <a id="confirmar-logout-btn" class="button primary" href="../../index.html">Sí, cerrar sesión</a>
         </div>
       </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/datos.js"></script>
+  <script src="../../js/app.js"></script>
 </body>
-
 </html>

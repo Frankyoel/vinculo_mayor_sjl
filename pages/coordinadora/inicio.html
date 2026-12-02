@@ -8,88 +8,76 @@
   <link rel="stylesheet" href="../../style/estilos.css">
 </head>
 <body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
   <div class="app">
     <aside id="sidebarDrawer" class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" aria-label="Menú lateral">
       <div class="sidebar-head">
-        <a class="brand" href="inicio.html"><span class="brand-mark">VM</span><span>Vínculo Mayor <small>SAN JUAN DE LURIGANCHO</small></span></a>
+        <a class="brand" href="inicio.html"><span class="brand-mark">VM</span><span>Vínculo Mayor <small>CENTRO CASA DE OTOÑO</small></span></a>
         <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarDrawer" aria-label="Cerrar menú"></button>
       </div>
       <div class="offcanvas-body">
-        <p class="nav-label">COORDINACIÓN DEL ASILO</p>
+        <p class="nav-label">COORDINACIÓN</p>
         <nav aria-label="Navegación principal">
           <a href="inicio.html" class="active" aria-current="page">Inicio y entregas</a>
-          <a href="registrar-adulto.html">Registrar adulto mayor</a>
-          <a href="crear-solicitud.html">Crear solicitud</a>
-          <a href="catalogo.html">Catálogo de solicitudes</a>
+          <a href="registrar-adulto.html">Registrar residente</a>
+          <a href="crear-solicitud.html">Crear encargo</a>
+          <a href="catalogo.html">Historial de solicitudes</a>
           <a href="detalle.html">Detalle y evidencia</a>
           <a href="incidentes.html">Reporte de incidentes</a>
         </nav>
-        <div class="sidebar-note"><strong>Apoyo que conecta</strong><p>Un espacio para acompañar a nuestros adultos mayores.</p></div>
+        <div class="sidebar-note"><strong>Apoyo que conecta</strong><p>Coordinación de entregas y cuidado para los residentes del Centro Casa de Otoño.</p></div>
       </div>
     </aside>
 
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="drawer-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarDrawer" aria-controls="sidebarDrawer">☰ Menú</button>
-          <span class="topbar-subtitle">Gestión del asilo y entregas</span>
-          <span class="topbar-role">Rol: Coordinadora del Asilo</span>
+          <button class="drawer-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarDrawer" aria-controls="sidebarDrawer"><span aria-hidden="true">☰</span> Menú</button>
+          <span class="topbar-subtitle">Centro Casa de Otoño · Entregas</span>
+          <span class="topbar-role">Rol: Coordinadora</span>
         </div>
         <div class="topbar-right">
-          <span class="user-badge">C</span>
-          <strong>Elena M.</strong>
+          <span id="session-user-badge" class="user-badge">C</span>
+          <strong id="session-user-name">Elena Mendoza</strong>
           <button class="logout-btn border-0" type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">Cerrar Sesión</button>
         </div>
       </header>
 
-      <main class="content">
+      <main id="contenido-principal" class="content">
         <div class="page-title">
           <div>
-            <p class="eyebrow">COORDINACIÓN DEL ASILO</p>
-            <h1>Dashboard de entregas</h1>
-            <p>Organiza los encargos del asilo y da seguimiento a su estado actual.</p>
+            <p class="eyebrow">CENTRO CASA DE OTOÑO / COORDINACIÓN</p>
+            <h1>Panel de seguimiento de entregas</h1>
+            <p>Organiza los encargos del centro y visualiza en tiempo real cada cambio de estado.</p>
           </div>
-          <a class="button primary" href="crear-solicitud.html">+ Crear solicitud</a>
+          <a class="button primary" href="crear-solicitud.html">+ Crear encargo</a>
         </div>
 
         <div class="summary-grid-4">
-          <article class="summary-card"><span>Incompletas</span><strong>1</strong><small>Requieren revisión o reprogramación</small></article>
-          <article class="summary-card"><span>En curso</span><strong>2</strong><small>Con voluntario asignado</small></article>
-          <article class="summary-card"><span>Pendientes</span><strong>3</strong><small>Esperando aceptación</small></article>
-          <article class="summary-card"><span>Completadas</span><strong>8</strong><small>Entregas confirmadas</small></article>
+          <article class="summary-card"><span>Pendientes</span><strong id="stat-pendientes">0</strong><small>Esperando un voluntario</small></article>
+          <article class="summary-card"><span>Aceptadas</span><strong id="stat-aceptadas">0</strong><small>Voluntario asignado</small></article>
+          <article class="summary-card"><span>En curso</span><strong id="stat-encurso">0</strong><small>Entrega en camino</small></article>
+          <article class="summary-card"><span>Completadas</span><strong id="stat-completadas">0</strong><small>Confirmadas con respaldo</small></article>
         </div>
 
         <div class="dashboard-grid">
           <section class="panel">
-            <div class="section-title"><div><h2>Acciones rápidas</h2><p>Selecciona una acción para comenzar.</p></div></div>
+            <div class="section-title"><div><h2>Acciones rápidas</h2><p>Flujos directos de coordinación.</p></div></div>
             <div class="quick-actions">
-              <a class="action-card" href="registrar-adulto.html"><span class="action-icon">+</span><span><strong>Registrar adulto mayor</strong><small>Añade los datos del residente</small></span><span aria-hidden="true">→</span></a>
-              <a class="action-card" href="crear-solicitud.html"><span class="action-icon">+</span><span><strong>Crear solicitud de ayuda</strong><small>Registra un nuevo encargo para el asilo</small></span><span aria-hidden="true">→</span></a>
-              <a class="action-card" href="detalle.html"><span class="action-icon">✓</span><span><strong>Revisar detalle y evidencia</strong><small>Consulta la compra de medicamentos SOL-001</small></span><span aria-hidden="true">→</span></a>
-              <a class="action-card" href="incidentes.html"><span class="action-icon">!</span><span><strong>Reporte de incidentes</strong><small>Registra o consulta incidencias de entrega</small></span><span aria-hidden="true">→</span></a>
+              <a class="action-card" href="registrar-adulto.html"><span class="action-icon" aria-hidden="true">+</span><span><strong>Registrar residente</strong><small>Añade los datos del adulto mayor</small></span><span aria-hidden="true">→</span></a>
+              <a class="action-card" href="crear-solicitud.html"><span class="action-icon" aria-hidden="true">+</span><span><strong>Crear encargo de apoyo</strong><small>Asocia categoría, horario y detalle</small></span><span aria-hidden="true">→</span></a>
+              <a class="action-card" href="catalogo.html"><span class="action-icon" aria-hidden="true">✓</span><span><strong>Historial del centro</strong><small>Revisa estados o cancela encargos activos</small></span><span aria-hidden="true">→</span></a>
+              <a class="action-card" href="incidentes.html"><span class="action-icon" aria-hidden="true">!</span><span><strong>Registrar incidencia</strong><small>Reporta novedades o atención asistida del residente</small></span><span aria-hidden="true">→</span></a>
             </div>
           </section>
 
           <section class="panel">
-            <div class="section-title"><div><h2>Estado de entregas</h2><p>Seguimiento de encargos recientes.</p></div><a class="text-link" href="detalle.html">Ver detalle →</a></div>
-            <div class="quick-actions">
-              <a class="recent" href="detalle.html">
-                <div><span class="request-id">SOL-001</span><h3>Compra de medicamentos</h3><p>Residente: Pedro R. · Voluntario: Juan P.</p></div>
-                <span class="status in-progress">En curso</span>
-              </a>
-              <a class="recent" href="detalle.html">
-                <div><span class="request-id">SOL-002</span><h3>Abastecimiento de alimentos</h3><p>Residente: María E. · En camino al asilo</p></div>
-                <span class="status in-progress">En curso</span>
-              </a>
-              <a class="recent" href="incidentes.html">
-                <div><span class="request-id">SOL-003</span><h3>Gestión de trámites</h3><p>Entrega retrasada · Incidente reportado</p></div>
-                <span class="status incomplete">Incompleto</span>
-              </a>
-            </div>
+            <div class="section-title"><div><h2>Actualizaciones de entregas</h2><p>Estado actualizado de los encargos recientes.</p></div><a class="text-link" href="catalogo.html">Ver historial →</a></div>
+            <div id="dashboard-recent-list" class="quick-actions"></div>
           </section>
         </div>
       </main>
-      <footer>Vínculo Mayor SJL · Maqueta académica con datos de ejemplo</footer>
+      <footer>Vínculo Mayor SJL · Centro Casa de Otoño · San Juan de Lurigancho</footer>
     </div>
   </div>
 
@@ -103,12 +91,14 @@
         <div class="modal-body">¿Estás seguro de que deseas salir y volver a la pantalla de inicio de sesión?</div>
         <div class="modal-footer">
           <button type="button" class="button secondary" data-bs-dismiss="modal">Cancelar</button>
-          <a class="button primary" href="../../index.html">Sí, cerrar sesión</a>
+          <a id="confirmar-logout-btn" class="button primary" href="../../index.html">Sí, cerrar sesión</a>
         </div>
       </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/datos.js"></script>
+  <script src="../../js/app.js"></script>
 </body>
 </html>
