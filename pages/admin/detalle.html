@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del encargo | Vínculo Mayor SJL</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../style/estilos.css">
+</head>
+<body>
+  <div class="app">
+    <aside id="sidebarDrawer" class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" aria-label="Menú lateral">
+      <div class="sidebar-head">
+        <a class="brand" href="inicio.html"><span class="brand-mark">VM</span><span>Vínculo Mayor <small>SAN JUAN DE LURIGANCHO</small></span></a>
+        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarDrawer" aria-label="Cerrar menú"></button>
+      </div>
+      <div class="offcanvas-body">
+        <p class="nav-label">ADMINISTRACIÓN</p>
+        <nav aria-label="Navegación principal">
+          <a href="inicio.html">Inicio</a>
+          <a href="verificacion.html">Verificación de cuentas</a>
+          <a href="registrar-adulto.html">Registrar adulto mayor</a>
+          <a href="crear-solicitud.html">Crear solicitud</a>
+          <a href="catalogo.html">Catálogo de solicitudes</a>
+          <a href="detalle.html" class="active" aria-current="page">Detalle y seguimiento</a>
+          <a href="incidentes.html">Reportes de incidentes</a>
+        </nav>
+        <div class="sidebar-note"><strong>Control general</strong><p>Supervisa cuentas, solicitudes e incidencias del sistema.</p></div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="drawer-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarDrawer" aria-controls="sidebarDrawer">☰ Menú</button>
+          <span class="topbar-subtitle">Detalle de Tarea</span>
+          <span class="topbar-role">Rol: Administrador</span>
+        </div>
+        <div class="topbar-right">
+          <span class="user-badge">A</span>
+          <strong>Admin SJL</strong>
+          <button class="logout-btn border-0" type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">Cerrar Sesión</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-title">
+          <div>
+            <p class="eyebrow">ADMINISTRACIÓN / SEGUIMIENTO</p>
+            <h1>SOL-001 <span class="title-separator">|</span> Compra de Medicamentos</h1>
+            <p>Revisa los datos, la línea de tiempo y la evidencia de entrega del encargo.</p>
+          </div>
+          <div class="page-actions">
+            <a class="button secondary" href="catalogo.html">Volver a la lista</a>
+            <a class="button primary" href="incidentes.html">Reporte de incidencia</a>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="section-title">
+            <div><h2>Información del encargo</h2><p>Resumen de asignación y beneficiario.</p></div>
+            <span class="status in-progress">En curso</span>
+          </div>
+          <dl class="details">
+            <div><dt>Adulto mayor</dt><dd>PEDRO R.</dd></div>
+            <div><dt>Asignado a</dt><dd>Juan P. (Voluntario verificado)</dd></div>
+            <div><dt>Fecha</dt><dd>10/10/2026</dd></div>
+            <div><dt>Descripción</dt><dd>RECOJO DE RECETA MÉDICA DEL SEGURO Y COMPRAR LAS PASTILLAS DE RECETA.</dd></div>
+          </dl>
+
+          <h2>Línea de tiempo</h2>
+          <ol class="h-timeline">
+            <li class="done">
+              <span class="h-step-state">Completado</span>
+              <span class="h-step-dot">✓</span>
+              <span class="h-step-label">Pendiente</span>
+            </li>
+            <li class="done">
+              <span class="h-step-state">Completado</span>
+              <span class="h-step-dot">2</span>
+              <span class="h-step-label">Aceptado</span>
+            </li>
+            <li class="current">
+              <span class="h-step-state">En curso</span>
+              <span class="h-step-dot">3</span>
+              <span class="h-step-label">En curso</span>
+            </li>
+            <li>
+              <span class="h-step-state">En curso</span>
+              <span class="h-step-dot">4</span>
+              <span class="h-step-label">Completado</span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="panel evidence">
+          <div class="section-title">
+            <div><h2>Evidencia de Entrega</h2><p>Fotografía cargada como sustento del encargo asignado.</p></div>
+            <span class="status completed">Evidencia subida</span>
+          </div>
+          <div class="evidence-box">
+            <div>
+              <strong>Fotografía de entrega — SOL-001</strong>
+              <p>Vista previa de boleta y entrega de medicamentos en el asilo.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer>Vínculo Mayor SJL · Maqueta académica con datos de ejemplo</footer>
+    </div>
+  </div>
+
+  <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="logoutModalLabel">Cerrar sesión</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">¿Estás seguro de que deseas salir y volver a la pantalla de inicio de sesión?</div>
+        <div class="modal-footer">
+          <button type="button" class="button secondary" data-bs-dismiss="modal">Cancelar</button>
+          <a class="button primary" href="../../index.html">Sí, cerrar sesión</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de solicitudes | Vínculo Mayor SJL</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../style/estilos.css">
+</head>
+<body>
+  <div class="app">
+    <aside id="sidebarDrawer" class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" aria-label="Menú lateral">
+      <div class="sidebar-head">
+        <a class="brand" href="inicio.html"><span class="brand-mark">VM</span><span>Vínculo Mayor <small>SAN JUAN DE LURIGANCHO</small></span></a>
+        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarDrawer" aria-label="Cerrar menú"></button>
+      </div>
+      <div class="offcanvas-body">
+        <p class="nav-label">ADMINISTRACIÓN</p>
+        <nav aria-label="Navegación principal">
+          <a href="inicio.html">Inicio</a>
+          <a href="verificacion.html">Verificación de cuentas</a>
+          <a href="registrar-adulto.html">Registrar adulto mayor</a>
+          <a href="crear-solicitud.html">Crear solicitud</a>
+          <a href="catalogo.html" class="active" aria-current="page">Catálogo de solicitudes</a>
+          <a href="detalle.html">Detalle y seguimiento</a>
+          <a href="incidentes.html">Reportes de incidentes</a>
+        </nav>
+        <div class="sidebar-note"><strong>Control general</strong><p>Supervisa cuentas, solicitudes e incidencias del sistema.</p></div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="drawer-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarDrawer" aria-controls="sidebarDrawer">☰ Menú</button>
+          <span class="topbar-subtitle">Gestión general del sistema</span>
+          <span class="topbar-role">Rol: Administrador</span>
+        </div>
+        <div class="topbar-right">
+          <span class="user-badge">A</span>
+          <strong>Admin SJL</strong>
+          <button class="logout-btn border-0" type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">Cerrar Sesión</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-title">
+          <div>
+            <p class="eyebrow">ADMINISTRACIÓN / CATÁLOGO</p>
+            <h1>Catálogo de Solicitudes</h1>
+            <p>Supervisa todas las solicitudes activas y disponibles para voluntariado.</p>
+          </div>
+          <a class="button primary" href="crear-solicitud.html">+ Nueva solicitud</a>
+        </div>
+
+        <section class="panel filters">
+          <h2>Buscar solicitudes</h2>
+          <form class="row g-3 align-items-end">
+            <div class="col-md-3">
+              <label class="form-label" for="tipo">Tipo de ayuda</label>
+              <select class="form-select" id="tipo"><option>Todos los tipos</option><option>Medicamentos</option><option>Alimentos</option><option>Trámites</option><option>Acompañamiento</option></select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="fecha">Día</label>
+              <input class="form-control" id="fecha" type="date">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="zona">Zona - Calle</label>
+              <select class="form-select" id="zona"><option>Todas las zonas</option><option>SJL - Sector 3</option><option>SJL - Las Flores</option><option>SJL - Canto Grande</option></select>
+            </div>
+            <div class="col-md-2 d-grid">
+              <button class="button primary" type="button">Filtrar</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="list-heading"><div><h2>Solicitudes registradas</h2><p>Encargos activos en el distrito.</p></div><span class="count">3 solicitudes</span></div>
+        <div class="request-grid">
+          <article class="request-card">
+            <div class="card-top"><span class="request-id">SOL-001</span><span class="status in-progress">En curso</span></div>
+            <span class="request-icon">✚</span>
+            <h3>Medicamentos</h3>
+            <p>Recojo de receta médica del seguro y compra de pastillas autorizadas.</p>
+            <div class="request-meta">Zona: SJL - Sector 3<br>Horario: 01/11/2026 · 4:00 PM - 6:00 PM</div>
+            <div class="card-actions">
+              <a class="button secondary" href="detalle.html">Ver detalles</a>
+              <a class="button primary" href="incidentes.html">Incidencias</a>
+            </div>
+          </article>
+          <article class="request-card">
+            <div class="card-top"><span class="request-id">SOL-002</span><span class="status pending">Pendiente</span></div>
+            <span class="request-icon">◒</span>
+            <h3>Alimentos</h3>
+            <p>Apoyo con productos básicos de despensa para el asilo.</p>
+            <div class="request-meta">Zona: SJL - Las Flores<br>Horario: 02/11/2026 · 10:00 AM - 12:00 PM</div>
+            <div class="card-actions">
+              <a class="button secondary" href="detalle.html">Ver detalles</a>
+              <button class="button primary" type="button" data-bs-toggle="modal" data-bs-target="#asignarModal">Asignar</button>
+            </div>
+          </article>
+          <article class="request-card">
+            <div class="card-top"><span class="request-id">SOL-003</span><span class="status completed">Completada</span></div>
+            <span class="request-icon">▤</span>
+            <h3>Trámites</h3>
+            <p>Apoyo con gestión de documentos de identidad y citas médicas.</p>
+            <div class="request-meta">Zona: SJL - Canto Grande<br>Horario: 03/11/2026 · 2:00 PM - 6:00 PM</div>
+            <div class="card-actions">
+              <a class="button secondary" href="detalle.html">Ver detalles</a>
+              <a class="button secondary" href="detalle.html">Ver evidencia</a>
+            </div>
+          </article>
+        </div>
+      </main>
+      <footer>Vínculo Mayor SJL · Maqueta académica con datos de ejemplo</footer>
+    </div>
+  </div>
+
+  <div class="modal fade" id="asignarModal" tabindex="-1" aria-labelledby="asignarModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="asignarModalLabel">Asignar voluntario</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label" for="vol-select">Selecciona un voluntario verificado</label>
+            <select class="form-select" id="vol-select">
+              <option>VOL-001 · Juan P.</option>
+              <option>VOL-002 · Ana G.</option>
+              <option>VOL-003 · Luis F.</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="button secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="button primary" data-bs-dismiss="modal">Confirmar asignación</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="logoutModalLabel">Cerrar sesión</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">¿Estás seguro de que deseas salir y volver a la pantalla de inicio de sesión?</div>
+        <div class="modal-footer">
+          <button type="button" class="button secondary" data-bs-dismiss="modal">Cancelar</button>
+          <a class="button primary" href="../../index.html">Sí, cerrar sesión</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
